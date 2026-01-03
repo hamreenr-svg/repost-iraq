@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE POST - Door to Door</title>
+    <style>
+        :root {
+            --primary-blue: #1a4a8e;
+            --primary-orange: #f27405;
+            --bg-soft: #f0f4f8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-soft);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 160px; 
+            height: auto;
+            max-height: 160px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .brand-name { 
+            font-size: 48px; 
+            font-weight: 900; 
+            color: var(--primary-blue); 
+            margin: 0;
+            line-height: 1;
+        }
+
+        .brand-tagline { 
+            color: var(--primary-orange); 
+            font-size: 16px; 
+            margin-top: 8px; 
+            font-weight: bold; 
+            letter-spacing: 4px;
+        }
+
+        .form-group { margin-bottom: 18px; text-align: right; }
+        label { display: block; margin-bottom: 7px; font-weight: bold; color: var(--primary-blue); font-size: 14px; }
+        
+        input, select { 
+            width: 100%; padding: 14px; border: 2px solid #f0f0f0; 
+            border-radius: 12px; box-sizing: border-box; font-size: 16px;
+            background-color: #fafafa;
+        }
+
+        #otherCityGroup { display: none; margin-top: 10px; }
+
+        button {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white; border: none; padding: 18px; width: 100%; 
+            border-radius: 12px; font-size: 19px; font-weight: bold; 
+            cursor: pointer; margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-section">
+        <img src="logo.png" alt="RE POST" class="logo-img">
+        <h1 class="brand-name">RE POST</h1>
+        <p class="brand-tagline">DOOR TO DOOR</p>
+    </div>
+
+    <form id="orderForm">
+        <div class="form-group">
+            <label>Full Name (ناڤێ سێیانی):</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number (ژمارەیا موبایلێ):</label>
+            <input type="tel" id="phone" placeholder="07XX XXX XX XX" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select City (باژێڕ):</label>
+            <select id="city" onchange="checkCity()" required>
+                <option value="">Choose City...</option>
+                <option value="Duhok">Duhok - دهۆک</option>
+                <option value="Zakho">Zakho - زاخۆ</option>
+                <option value="Akre">Akre - ئاکرێ</option>
+                <option value="Erbil">Erbil - هەولێر</option>
+                <option value="Other">Other - باژێڕەکێ دی</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="otherCityGroup">
+            <label>Enter City Name:</label>
+            <input type="text" id="otherCityName" placeholder="Where is the delivery?">
+        </div>
+
+        <div class="form-group">
+            <label>Full Address (ناڤونیشان):</label>
+            <input type="text" id="address" placeholder="Neighborhood, Street, Nearby place" required>
+        </div>
+
+        <button type="button" onclick="sendToWhatsApp()">Send to WhatsApp</button>
+    </form>
+</div>
+
+<script>
+    function checkCity() {
+        const citySelect = document.getElementById('city');
+        const otherCityGroup = document.getElementById('otherCityGroup');
+        otherCityGroup.style.display = citySelect.value === 'Other' ? 'block' : 'none';
+    }
+
+    function sendToWhatsApp() {
+        const myWhatsAppNumber = "9647504133294"; 
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        let city = document.getElementById('city').value;
+        const address = document.getElementById('address').value;
+
+        if (city === 'Other') {
+            city = document.getElementById('otherCityName').value;
+        }
+
+        if(name && phone && city && address) {
+            // نڤێسینا نامێ ب تمامى بوو ب ئینگلیزی
+            const message = `📦 *RE POST - NEW ORDER*%0A%0A` +
+                            `👤 *Name:* ${name}%0A` +
+                            `📞 *Phone:* ${phone}%0A` +
+                            `🏙️ *City:* ${city}%0A` +
+                            `📍 *Address:* ${address}`;
+
+            const whatsappURL = `https://wa.me/${myWhatsAppNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        } else {
+            alert("Please fill all the information!");
+        }
+    }
+</script>
+
+</body>
+</html>
